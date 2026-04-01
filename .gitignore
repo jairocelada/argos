@@ -1,0 +1,39 @@
+# === SEGURIDAD Y CREDENCIALES ===
+# Ignorar el entorno virtual de Python
+venv/
+.venv/
+env/
+
+# Ignora los archivos relacionados a API keys
+.env
+
+# Ignorar todas las carpetas de caché de Python, sin importar dónde estén
+**/__pycache__/
+*.pyc
+
+# Nunca subir archivos con contraseñas reales
+pgpass.conf
+.pgpass
+.env
+secrets.json
+
+# === RESPALDOS Y LOGS ===
+# No subir los backups (pesan mucho y contienen datos sensibles)
+*.backup
+*.sql.gz
+*.log
+respaldos/
+backups/
+
+# === ARCHIVOS TEMPORALES DE SISTEMA ===
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# === CONFIGURACIÓN LOCAL ===
+# Si los scripts tienen rutas o IPs reales, es mejor que cada quien use su copia
+config_local.bat
+config_local.sh
+db_init.py
+backend/estructura_proyecto.txt
+backend/estructura_reducida.txt

@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# --- CONFIGURACIÓN ---
+DB_NAME="name_database"
+USER="name_user_Admin"
+BACKUP_DIR="/opt/name_database/backups"
+RETENCION_DIAS=7
+
+# Crear directorio si no existe
+mkdir -p $BACKUP_DIR
+
+# Formato de fecha
+FECHA=$(date +%Y%m%d_%H%M)
+
+echo "[$(date)] Iniciando Respaldo de $DB_NAME..."
+
+# 1. Optimización
+psql -U $USER -d $DB_NAME -c "VACUUM ANALYZE;"
+
+# 2. Respaldo (Asegúrate que el archivo ~/.pgpass exista y tenga permisos 0600)
+pg_dump -U $USER -F c -b -f "$BACKUP_DIR/backup_${DB_NAME}_$FECHA.backup" $DB_NAME
+
+# 3. Limpieza de archivos antiguos
+find $BACKUP_DIR -type f -name "*.backup" -mtime +$RETENCION_DIAS -exec rm {} \;
+
+echo "[$(date)] Mantenimiento finalizado con éxito."
